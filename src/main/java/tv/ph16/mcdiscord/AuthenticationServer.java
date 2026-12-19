@@ -2,6 +2,7 @@ package tv.ph16.mcdiscord;
 
 import java.io.IOException;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashMap;
@@ -10,20 +11,18 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 
-import javax.annotation.Nullable;
-
 import com.sun.net.httpserver.Headers;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
-import org.apache.commons.codec.Charsets;
-import org.apache.http.NameValuePair;
-import org.apache.http.client.utils.URLEncodedUtils;
+import org.apache.hc.core5.http.NameValuePair;
+import org.apache.hc.core5.net.WWWFormCodec;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import tv.ph16.discord.AccessToken;
 import tv.ph16.discord.Client;
@@ -115,7 +114,11 @@ public class AuthenticationServer implements HttpHandler {
 
     @NotNull
     private static Map<String, String> getParams(@NotNull URI uri) {
-        List<NameValuePair> paramPairs = URLEncodedUtils.parse(uri, Charsets.UTF_8);
+        String rawQuery = uri.getRawQuery();
+        if (rawQuery == null || rawQuery.isEmpty()) {
+            return new HashMap<>();
+        }
+        List<NameValuePair> paramPairs = WWWFormCodec.parse(rawQuery, StandardCharsets.UTF_8);
         Map<String, String> params = new HashMap<>(paramPairs.size());
         for (NameValuePair pair : paramPairs) {
             params.put(pair.getName(), pair.getValue());

@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>tv.ph16</groupId>
     <artifactId>mcdiscord</artifactId>
-    <version>1.4.1</version>
+    <version>1.5.0</version>
     <packaging>jar</packaging>
     <name>PH16 Discord</name>
     <description>Integration between Discord and Minecraft for PH16</description>
@@ -33,25 +33,30 @@
         <url>https://ph16.tv/</url>
     </organization>
     <properties>
-        <java.version>17</java.version>
+        <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <versionName>${project.version}</versionName>
+        <paper.version>26.4.1.build.74-alpha</paper.version>
+        <annotations.version>26.1.0</annotations.version>
+        <json.version>20261213</json.version>
+        <httpclient5.version>5.7</httpclient5.version>
+        <scribejava.version>8.3.3</scribejava.version>
+        <bukkitwebserver.version>2.3.0</bukkitwebserver.version>
     </properties>
     <build>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.10.1</version>
+                <version>3.16.0</version>
                 <configuration>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
+                    <release>${java.version}</release>
                 </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>3.2.2</version>
+                <version>3.5.1</version>
                 <configuration>
                     <archive>
                         <index>true</index>
@@ -74,7 +79,7 @@
     <repositories>
         <repository>
             <id>papermc</id>
-            <url>https://papermc.io/repo/repository/maven-public/</url>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
         <repository>
             <id>central</id>
@@ -92,34 +97,35 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>1.18.2-R0.1-SNAPSHOT</version>
+            <version>${paper.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
-            <version>20.1.0</version>
-            <scope>compile</scope>
+            <version>${annotations.version}</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
-            <version>20210307</version>
+            <version>${json.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.httpcomponents</groupId>
-            <artifactId>httpclient</artifactId>
-            <version>4.5.13</version>
+            <groupId>org.apache.httpcomponents.client5</groupId>
+            <artifactId>httpclient5</artifactId>
+            <version>${httpclient5.version}</version>
         </dependency>
         <dependency>
             <groupId>com.github.scribejava</groupId>
             <artifactId>scribejava-core</artifactId>
-            <version>8.3.1</version>
+            <version>${scribejava.version}</version>
         </dependency>
         <dependency>
             <groupId>tv.ph16</groupId>
             <artifactId>bukkitwebserver</artifactId>
-            <version>2.2.11</version>
+            <version>${bukkitwebserver.version}</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
     <distributionManagement>

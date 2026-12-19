@@ -1,11 +1,10 @@
 package tv.ph16.mcdiscord;
 
-import javax.annotation.Nullable;
-
 import org.bukkit.configuration.serialization.ConfigurationSerialization;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import tv.ph16.discord.AccessToken;
 

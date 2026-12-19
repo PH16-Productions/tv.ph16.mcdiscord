@@ -1,7 +1,7 @@
 name: PH16-Discord
 version: ${project.version}
 main: tv.ph16.mcdiscord.Plugin
-api-version: 1.15
+api-version: '26.4'
 prefix: PH16-Discord
 authors: [ shmuelie ]
 description: Integration between Discord and Minecraft for PH16
@@ -9,7 +9,6 @@ website: https://ph16.tv/
 depend:
   - Bukkit-Web-Server
 libraries:
-  - org.jetbrains:annotations:20.1.0
-  - org.json:json:20210307
-  - org.apache.httpcomponents:httpclient:4.5.13
-  - com.github.scribejava:scribejava-core:8.3.1
+  - org.json:json:${json.version}
+  - org.apache.httpcomponents.client5:httpclient5:${httpclient5.version}
+  - com.github.scribejava:scribejava-core:${scribejava.version}
